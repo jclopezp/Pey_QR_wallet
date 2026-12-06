@@ -91,3 +91,9 @@ Feature: Workspace bootstrap
 ## Estimate
 
 3 pts: workspace wiring, tooling and docs. Grows if CI is required now.
+
+## Integration alignment — 2026-12-05
+
+The owner requested the full local MVP. See [MVP integration](../MVP_INTEGRATION.md)
+for the concrete decisions that supersede preliminary proposals, shared verification,
+and remaining manual checks. Approved scope is not equivalent to Implemented status.

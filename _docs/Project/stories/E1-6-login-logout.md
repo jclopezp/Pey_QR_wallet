@@ -118,3 +118,9 @@ Limits (5 per minute, 7-day session) are propuesto, revisar.
 ## Estimate
 
 3 pts: sessions, cookie, rate limit, CSRF, route guard, tests. Grows if CSRF needs a custom scheme.
+
+## Integration alignment — 2026-12-05
+
+The owner requested the full local MVP. See [MVP integration](../MVP_INTEGRATION.md)
+for the concrete decisions that supersede preliminary proposals, shared verification,
+and remaining manual checks. Approved scope is not equivalent to Implemented status.

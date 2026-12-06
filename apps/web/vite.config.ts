@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
-import { PRODUCT_NAME } from '../../packages/shared/src/index';
+import { PRODUCT_NAME } from '../../packages/shared/src/config.ts';
 
 /** Replaces %PRODUCT_NAME% in index.html so the product name has a single source. */
 function productName(): Plugin {
@@ -19,6 +19,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), productName()],
     server: {
       port: 5173,
+      strictPort: true,
       // Only the API talks to Pey; the browser reaches it through this proxy.
       proxy: {
         '/api': {

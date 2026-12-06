@@ -104,3 +104,9 @@ Feature: Pey client
 ## Estimate
 
 3 pts: interface, mock, live client, error mapping, tests. Grows if the real spec differs from the assumed shapes.
+
+## Integration alignment — 2026-12-05
+
+The owner requested the full local MVP. See [MVP integration](../MVP_INTEGRATION.md)
+for the concrete decisions that supersede preliminary proposals, shared verification,
+and remaining manual checks. Approved scope is not equivalent to Implemented status.

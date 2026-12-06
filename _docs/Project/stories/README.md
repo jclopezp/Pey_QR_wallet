@@ -28,3 +28,9 @@ Criteria marked "(propuesto, revisar)" have no clear source in the requirements 
 - Timestamps are UTC ISO-8601 strings in the API and integer epoch milliseconds in SQLite (propuesto, revisar).
 - IDs are UUIDv7 or ULID text (propuesto, revisar).
 - Shared request/response types and zod schemas live in `packages/shared`.
+
+## Integration checkpoint
+
+[E7-7 Local MVP integration](E7-7-local-mvp-integration.md) records the owner's
+2026-12-06 request to consolidate and publish the implemented local MVP. It links
+the contributing stories without declaring their remaining acceptance work done.

@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+:root {
+  color-scheme: light;
+  --brand: #0b2a5b;
+  --action: #1f5eff;
+  --success: #00b37e;
+  --success-text: #067a55;
+  --bg: #f5f8ff;
+  --surface: #fff;
+  --text: #0b1220;
+  --text-muted: #4a5873;
+  --warning-text: #8a5300;
+  --warning-fill: #f59e0b;
+  --error: #c62f34;
+  --border: #6f7c93;
+  --divider: #dce3f0;
+  --button-text: #fff;
+  --qr-paper: #fff;
+  --qr-ink: #000;
+  --on-brand: #fff;
+  --shadow: 0 12px 40px rgb(11 42 91 / 7%);
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', var(--font-body);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-display: clamp(2rem, 5vw, 3.5rem);
+  --text-h1: clamp(1.75rem, 3vw, 2.5rem);
+  --text-h2: clamp(1.375rem, 2vw, 1.75rem);
+  --text-h3: 1.25rem;
+  --text-money: clamp(2.25rem, 4vw, 3rem);
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --radius: 1rem;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a1426;
+  --surface: #0e2347;
+  --text: #eaf0ff;
+  --text-muted: #a9b7d0;
+  --action: #5b8cff;
+  --error: #ff7a7e;
+  --border: #7c8cab;
+  --divider: #29446b;
+  --button-text: #0a1426;
+  --warning-text: #ffcc80;
+  --success-text: #00b37e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0a1426;
+    --surface: #0e2347;
+    --text: #eaf0ff;
+    --text-muted: #a9b7d0;
+    --action: #5b8cff;
+    --error: #ff7a7e;
+    --border: #7c8cab;
+    --divider: #29446b;
+    --button-text: #0a1426;
+    --warning-text: #ffcc80;
+    --success-text: #00b37e;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --border: var(--text);
+    --divider: var(--text);
+  }
+}

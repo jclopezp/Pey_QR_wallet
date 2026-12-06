@@ -5,7 +5,7 @@
 | **Epic** | E1 Foundations, accounts and isolation |
 | **Sprint** | S2 |
 | **Labels** | `story`, `E1`, `backend`, `frontend` |
-| **Status** | Draft |
+| **Status** | Approved |
 | **PRD refs** | FR-1c, §10 risks |
 | **Estimate** | 3 pts |
 
@@ -19,7 +19,7 @@ As an owner, I see whether my receiving account is Pending or Active and I'm tol
 
 ## Context
 
-Registration with Banxico takes up to 5 business days. Until `ACTIVE`, QR creation is blocked with a clear message (E2-2). Pey notifies changes with the `bank-account.updated` webhook; a manual refresh covers a missed webhook.
+Registration with Banxico takes up to 5 business days. Until `ACTIVE`, QR creation is blocked with a clear message (E2-2). Pey notifies changes with the `bank.account.updated` webhook; a manual refresh covers a missed webhook.
 
 ## Dependencies
 
@@ -27,7 +27,7 @@ Registration with Banxico takes up to 5 business days. Until `ACTIVE`, QR creati
 |---|---|---|
 | Blocked by | E1-9, E2-1, E3-1 | account registered, Pey client, webhook endpoint and signature check |
 | Blocks | E2-2 (full guard), E7-3 | real payments need an active account |
-| External | Pey event name `bank-account.updated` and `GET /bank-account/{id}` | payload shape is **propuesto, revisar** until checked against the spec |
+| External | Pey event name `bank.account.updated` and `GET /bank-account/{id}` | payload shape is **propuesto, revisar** until checked against the spec |
 
 ## DB schema
 
@@ -43,7 +43,7 @@ ALTER TABLE businesses ADD COLUMN bankAccountStatusUpdatedAt INTEGER;
 
 - **AC1** The app MUST show a status badge: none, pending, active, or rejected, with text (not color alone).
 - **AC2** While `pending`, the UI MUST explain the wait (up to 5 business days) and MUST show creating QRs as unavailable.
-- **AC3** The `bank-account.updated` webhook MUST update the matching business's status, found by `peyBankAccountId`.
+- **AC3** The `bank.account.updated` webhook MUST update the matching business's status, found by `peyBankAccountId`.
 - **AC4** A "Refresh status" action MUST call Pey `GET /bank-account/{id}` and update the stored status.
 - **AC5** When the status changes to `active`, the owner MUST be told: an SSE event plus a banner on next load until dismissed. (propuesto, revisar)
 - **AC6** `POST /qrs` MUST return `bank_account_not_active` unless the status is `active`.
@@ -65,7 +65,7 @@ Feature: Bank account status
 
   Scenario: BR2 Webhook activates the account
     Given my account status is "pending"
-    When Pey sends a signed "bank-account.updated" with status active for my account
+    When Pey sends a signed "bank.account.updated" with status active for my account
     Then my status becomes "active"
     And I receive a live notification
 
@@ -93,7 +93,7 @@ Feature: Bank account status
 
 ## Technical notes
 
-- The webhook handler from E3-1 dispatches on event type; this story registers the `bank-account.updated` handler.
+- The webhook handler from E3-1 dispatches on event type; this story registers the `bank.account.updated` handler.
 - `GET /bank-account` (E1-9) gains `status` and `statusUpdatedAt`; `POST /bank-account/refresh` triggers the manual sync.
 - Status mapping Pey -> ours kept in one function with a table test.
 
@@ -110,3 +110,14 @@ Feature: Bank account status
 ## Estimate
 
 3 pts: webhook handler, refresh, guard, badge and banner.
+
+## Scope approval — 2026-12-05
+
+Owner requested implementation of the entire MVP in chat. Implementation and remaining
+manual checks are tracked in `../MVP_INTEGRATION.md`; approval does not mean completion.
+
+## Integration alignment — 2026-12-05
+
+The owner requested the full local MVP. See [MVP integration](../MVP_INTEGRATION.md)
+for the concrete decisions that supersede preliminary proposals, shared verification,
+and remaining manual checks. Approved scope is not equivalent to Implemented status.

@@ -5,7 +5,7 @@
 | **Epic** | E7 Quality, accessibility and demo |
 | **Sprint** | S2 |
 | **Labels** | `story`, `E7`, `backend`, `testing` |
-| **Status** | Draft |
+| **Status** | Approved |
 | **PRD refs** | AGENTS.md (tests), FR-1b, FR-2, FR-4 |
 | **Estimate** | 3 pts |
 
@@ -97,3 +97,14 @@ This story **is** tests. Deliverables:
 ## Estimate
 
 3 pts: fill gaps, shared helpers, network guard, CI workflow.
+
+## Scope approval — 2026-12-05
+
+Owner requested implementation of the entire MVP in chat. Implementation and remaining
+manual checks are tracked in `../MVP_INTEGRATION.md`; approval does not mean completion.
+
+## Integration alignment — 2026-12-05
+
+The owner requested the full local MVP. See [MVP integration](../MVP_INTEGRATION.md)
+for the concrete decisions that supersede preliminary proposals, shared verification,
+and remaining manual checks. Approved scope is not equivalent to Implemented status.

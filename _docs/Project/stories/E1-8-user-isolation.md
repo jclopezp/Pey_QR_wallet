@@ -5,7 +5,7 @@
 | **Epic** | E1 Foundations, accounts and isolation |
 | **Sprint** | S2 |
 | **Labels** | `story`, `E1`, `backend` |
-| **Status** | Draft |
+| **Status** | Approved |
 | **PRD refs** | FR-1b, §10 (cross-user leak) |
 | **Estimate** | 3 pts |
 
@@ -103,3 +103,14 @@ Feature: User isolation
 ## Estimate
 
 3 pts: scoped layer, refactor of existing endpoints, two-user suite.
+
+## Scope approval — 2026-12-05
+
+Owner requested implementation of the entire MVP in chat. Implementation and remaining
+manual checks are tracked in `../MVP_INTEGRATION.md`; approval does not mean completion.
+
+## Integration alignment — 2026-12-05
+
+The owner requested the full local MVP. See [MVP integration](../MVP_INTEGRATION.md)
+for the concrete decisions that supersede preliminary proposals, shared verification,
+and remaining manual checks. Approved scope is not equivalent to Implemented status.
