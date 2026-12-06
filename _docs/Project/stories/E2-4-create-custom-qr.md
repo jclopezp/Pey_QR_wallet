@@ -5,7 +5,7 @@
 | **Epic** | E2 QR creation and display |
 | **Sprint** | S2 |
 | **Labels** | `story`, `E2`, `backend`, `frontend` |
-| **Status** | Draft |
+| **Status** | Approved |
 | **PRD refs** | §5 QR types, FR-2 |
 | **Estimate** | 3 pts |
 
@@ -43,7 +43,7 @@ Inserts into `qrs` (E1-4). No new columns.
 
 - **AC1** `POST /qrs` with `type: "custom"` MUST require `amount` > 0 and `concept`.
 - **AC2** `amount` MUST be parsed from a decimal string with at most 2 decimals into integer cents without float math; `0`, negatives, 3+ decimals and non-numbers MUST be rejected.
-- **AC3** `concept` MUST be trimmed, 1 to 100 characters. (max propuesto, revisar: depends on Pey's limit)
+- **AC3** `concept` MUST be trimmed, 1 to 40 characters, verified against the Pey OpenAPI spec.
 - **AC4** `expiration`, if present, MUST be an integer number of seconds of at least 360; values below 360 MUST be rejected.
 - **AC5** Without `expiration` the QR MUST NOT expire.
 - **AC6** An upper bound on the amount SHOULD exist (propuesto, revisar: align with the CoDi per-transaction limit; confirm in Pey docs).
@@ -124,3 +124,14 @@ Feature: Create custom QR
 ## Estimate
 
 3 pts: form, parser, validation, Pey call. Grows if Pey limits differ from assumptions.
+
+## Scope approval — 2026-12-05
+
+Owner requested implementation of the entire MVP in chat. Implementation and remaining
+manual checks are tracked in `../MVP_INTEGRATION.md`; approval does not mean completion.
+
+## Integration alignment — 2026-12-05
+
+The owner requested the full local MVP. See [MVP integration](../MVP_INTEGRATION.md)
+for the concrete decisions that supersede preliminary proposals, shared verification,
+and remaining manual checks. Approved scope is not equivalent to Implemented status.

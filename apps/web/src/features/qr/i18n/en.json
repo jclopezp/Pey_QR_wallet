@@ -1,0 +1,9 @@
+{
+  "present": "Show QR",
+  "close": "Close",
+  "title": "Scan to pay",
+  "alt": "Payment QR code for {business}",
+  "generic": "The customer enters the amount in their banking app.",
+  "custom": "Fixed amount QR",
+  "error": "We couldn't display the QR. Close this view and try again."
+}

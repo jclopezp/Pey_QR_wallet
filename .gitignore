@@ -17,3 +17,8 @@ data/
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# SQLite sidecars and local uploads
+*.db-wal
+*.db-shm
+uploads/

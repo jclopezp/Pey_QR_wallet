@@ -1,0 +1,9 @@
+{
+  "present": "Mostrar QR",
+  "close": "Cerrar",
+  "title": "Escanea para pagar",
+  "alt": "Código QR de pago para {business}",
+  "generic": "El cliente ingresa el monto en su aplicación bancaria.",
+  "custom": "QR con monto fijo",
+  "error": "No pudimos mostrar el QR. Cierra esta vista e inténtalo de nuevo."
+}

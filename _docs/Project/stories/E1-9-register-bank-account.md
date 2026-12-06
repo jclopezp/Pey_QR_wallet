@@ -126,3 +126,9 @@ Tests MUST use the mocked Pey client; real registration is only done by hand for
 ## Estimate
 
 3 pts: form, validator, endpoint, Pey call, error mapping. Grows if Pey's real statuses differ from the draft.
+
+## Integration alignment — 2026-12-05
+
+The owner requested the full local MVP. See [MVP integration](../MVP_INTEGRATION.md)
+for the concrete decisions that supersede preliminary proposals, shared verification,
+and remaining manual checks. Approved scope is not equivalent to Implemented status.

@@ -5,7 +5,7 @@
 | **Epic** | E2 QR creation and display |
 | **Sprint** | S2 |
 | **Labels** | `story`, `E2`, `backend`, `frontend` |
-| **Status** | Draft |
+| **Status** | Approved |
 | **PRD refs** | FR-2 |
 | **Estimate** | 2 pts |
 
@@ -108,3 +108,14 @@ Feature: QR list
 ## Estimate
 
 2 pts: two endpoints, list UI, status function.
+
+## Scope approval — 2026-12-05
+
+Owner requested implementation of the entire MVP in chat. Implementation and remaining
+manual checks are tracked in `../MVP_INTEGRATION.md`; approval does not mean completion.
+
+## Integration alignment — 2026-12-05
+
+The owner requested the full local MVP. See [MVP integration](../MVP_INTEGRATION.md)
+for the concrete decisions that supersede preliminary proposals, shared verification,
+and remaining manual checks. Approved scope is not equivalent to Implemented status.

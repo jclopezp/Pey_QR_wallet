@@ -108,3 +108,9 @@ Feature: Sign up
 ## Estimate
 
 3 pts: endpoint, transaction, hashing, form UI, tests. Grows if user enumeration protection (AC8) is required.
+
+## Integration alignment — 2026-12-05
+
+The owner requested the full local MVP. See [MVP integration](../MVP_INTEGRATION.md)
+for the concrete decisions that supersede preliminary proposals, shared verification,
+and remaining manual checks. Approved scope is not equivalent to Implemented status.

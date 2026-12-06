@@ -41,7 +41,7 @@ Board: GitHub Project **"Pey QR Wallet"**. 4 sprints of 1 week. Source of scope:
 | E1-6 | **Log in and log out:** as an owner, I log in and out securely. *AC: httpOnly cookie session; login rate limit; protected routes redirect to login.* | 3 | S1 |
 | E1-7 | **Business profile onboarding:** as an owner, I set my business name, optional logo and color after sign-up. *AC: required before creating a QR; editable later.* | 2 | S1 |
 | E1-9 | **Register bank account:** as an owner, I register the account that receives my payments. *AC: form for alias, holder legal name, person or company, 18-digit CLABE with validation; calls Pey `POST /bank-account`; saves the Pey id on my business; plain-language errors.* **Start first: Pey takes up to 5 business days to activate an account.** | 3 | S1 |
-| E1-10 | **Bank account status:** as an owner, I see if my account is Pending or Active and I'm told when it's ready. *AC: status badge; updates from Pey `bank-account.updated` webhook and a manual refresh (`GET /bank-account/{id}`); QR creation blocked with a clear message until Active.* | 3 | S2 |
+| E1-10 | **Bank account status:** as an owner, I see if my account is Pending or Active and I'm told when it's ready. *AC: status badge; updates from Pey `bank.account.updated` webhook and a manual refresh (`GET /bank-account/{id}`); QR creation blocked with a clear message until Active.* | 3 | S2 |
 | E1-8 | **User isolation:** as an owner, I can only ever see my own data. *AC: every query scoped by the session user; other users' resources return 404; automated tests with two users.* | 3 | S2 |
 
 ## E2 QR creation and display
@@ -104,6 +104,10 @@ Board: GitHub Project **"Pey QR Wallet"**. 4 sprints of 1 week. Source of scope:
 | E7-4 | **Demo script and seed data:** *AC: scripted 5-minute demo; demo account with sample data; fallback plan if Pey is unreachable.* | 2 | S4 |
 | E7-5 | **Bug bash and polish:** *AC: critical and high bugs fixed; empty, loading and error states reviewed on every screen.* | 3 | S4 |
 | E7-6 | **Security review:** *AC: no secrets in repo or browser; auth and webhook checks reviewed; dependency audit.* | 2 | S4 |
+| [E7-7](stories/E7-7-local-mvp-integration.md) | **Local MVP integration:** owner-approved consolidation of the local auth, profile/bank, QR, payment/SSE/history, mock Wallet and landing flows. *AC: runnable mock flow, persistence/isolation tests, documented manual acceptance and publication evidence; does not close component stories automatically.* | Consolidation; not re-estimated | S4 checkpoint |
+
+E7-7 was added on 2026-12-06 at the owner's request after the local implementation.
+It records existing work and is not added to the original planned sprint-point totals.
 
 ---
 

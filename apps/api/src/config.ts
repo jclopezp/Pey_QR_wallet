@@ -4,6 +4,12 @@ const nonEmpty = z.string().min(1);
 
 const EnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  PEY_MODE: z.enum(['mock', 'live']).default('mock'),
+  ENABLE_DEV_TOOLS: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
+  APP_ORIGIN: z.url().default('http://localhost:5173'),
   PORT: z.coerce.number().int().positive().default(3001),
   PEY_BASE_URL: z.url({ protocol: /^https?$/ }),
   DATABASE_URL: nonEmpty,

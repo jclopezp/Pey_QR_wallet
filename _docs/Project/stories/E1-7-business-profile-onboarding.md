@@ -103,3 +103,9 @@ Feature: Business profile
 ## Estimate
 
 2 pts: one form, two endpoints, upload validation. Grows if SVG support is wanted.
+
+## Integration alignment — 2026-12-05
+
+The owner requested the full local MVP. See [MVP integration](../MVP_INTEGRATION.md)
+for the concrete decisions that supersede preliminary proposals, shared verification,
+and remaining manual checks. Approved scope is not equivalent to Implemented status.

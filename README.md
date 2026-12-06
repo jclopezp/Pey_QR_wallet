@@ -58,3 +58,38 @@ _docs           # product docs
 
 - Pey has no test environment yet. Test in production with small amounts (e.g. $0.01 MXN).
 - Webhooks need a public URL, so use a tunnel (cloudflared or ngrok) when running locally.
+
+## Run the integrated local MVP
+
+Use `http://localhost:5173/` (the origin must match `APP_ORIGIN`). The home page now
+opens the landing; sign up and complete your business profile, then register a mock
+bank account. In mock mode use fictitious data and CLABE `032180000118359719`.
+Choose **Actualizar estado** to activate the mock account, then **Mis QR** to create
+a generic or custom QR. **Simular pago** exercises signed webhooks, persistence,
+live notification and payment history. Wallet buttons create labeled mock previews.
+
+```bash
+npm run db:migrate   # optional: startup also applies migrations
+npm run db:seed      # optional local demo account
+npm run dev
+```
+
+The public demo login created by the seed is `demo@example.com` / `demo-buzzqr-2026`.
+The seed only runs in local mock mode. You may instead register your own local account.
+Data persists at `apps/api/data/buzzqr.db` with the default DATABASE_URL, and is ignored
+by Git along with SQLite sidecars and `.env`.
+
+Environment additions: `PEY_MODE=mock` (default), `ENABLE_DEV_TOOLS=true` for local
+simulation, and `APP_ORIGIN=http://localhost:5173` for CSRF origin validation. Keep
+secrets in `.env`; mock mode accepts the local placeholder Pey values. Do not set
+NODE_ENV in `.env` unless deliberately overriding it; Vite sets the appropriate mode.
+
+For live Pey, use a **separate** DATABASE_URL and `PEY_MODE=live`, real API and webhook
+credentials, and `ENABLE_DEV_TOOLS=false`. Register an active receiving account.
+Expose only the API through your tunnel and register `/webhooks/pey` in Pey. Subscribe
+to `codi.qr.payment_received` and `bank.account.updated`. No live transaction was
+performed during automated verification. The optional `/qr-preview.html` remains a
+development fixture; normal usage starts at `/`.
+
+See [integration decisions and validation](_docs/Project/MVP_INTEGRATION.md) and
+the [E7-7 integration story](_docs/Project/stories/E7-7-local-mvp-integration.md).

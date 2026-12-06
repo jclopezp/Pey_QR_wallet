@@ -5,7 +5,7 @@
 | **Epic** | E3 Payments and notifications |
 | **Sprint** | S2 |
 | **Labels** | `story`, `E3`, `backend` |
-| **Status** | Draft |
+| **Status** | Approved |
 | **PRD refs** | FR-4, FR-1b, §10 (replayed webhooks) |
 | **Estimate** | 5 pts |
 
@@ -19,7 +19,7 @@ As the system, I receive Pey events safely, so that only genuine, non-duplicated
 
 ## Context
 
-Pey calls `POST /webhooks/pey` for `codi.qr.payment_received` and `bank-account.updated`. The endpoint is public (no session), so the signature is its only protection. Pey follows the Standard Webhooks scheme. Duplicates and replays happen and MUST NOT double-count money.
+Pey calls `POST /webhooks/pey` for `codi.qr.payment_received` and `bank.account.updated`. The endpoint is public (no session), so the signature is its only protection. Pey follows the Standard Webhooks scheme. Duplicates and replays happen and MUST NOT double-count money.
 
 ## Dependencies
 
@@ -135,3 +135,14 @@ Fixtures: a `signWebhook(body, secret, timestamp)` helper shared with E3-5 and E
 ## Estimate
 
 5 pts: raw body handling, signature scheme, replay window, dedupe transaction, dispatch, thorough tests. This is the security-critical story; do not under-test it.
+
+## Scope approval — 2026-12-05
+
+Owner requested implementation of the entire MVP in chat. Implementation and remaining
+manual checks are tracked in `../MVP_INTEGRATION.md`; approval does not mean completion.
+
+## Integration alignment — 2026-12-05
+
+The owner requested the full local MVP. See [MVP integration](../MVP_INTEGRATION.md)
+for the concrete decisions that supersede preliminary proposals, shared verification,
+and remaining manual checks. Approved scope is not equivalent to Implemented status.

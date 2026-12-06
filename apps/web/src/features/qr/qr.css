@@ -1,0 +1,106 @@
+@import '../../styles/tokens.css';
+/* Local adapter until E1-2 supplies the shared theme tokens. */
+.qr-feature {
+  --qr-surface: var(--surface);
+  --qr-text: var(--text);
+  --qr-action: var(--action);
+  --qr-error: var(--error);
+  --qr-space: 1rem;
+  --qr-body: 1rem;
+  --qr-heading: clamp(1.375rem, 4vw, 1.75rem);
+  --qr-money: clamp(2.25rem, 6vw, 3rem);
+  --qr-font: Inter, system-ui, sans-serif;
+  --qr-heading-font: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  font-family: var(--qr-font);
+  font-size: var(--qr-body);
+  line-height: 1.5;
+  color: var(--qr-text);
+}
+.qr-code {
+  /* These tokens deliberately never follow the application theme. */
+  display: block;
+  max-width: 100%;
+  height: auto;
+  flex-shrink: 0;
+  background: var(--qr-paper);
+  forced-color-adjust: none;
+}
+.qr-paper {
+  fill: var(--qr-paper);
+}
+.qr-ink {
+  fill: var(--qr-ink);
+}
+.qr-feature button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem var(--qr-space);
+  border: 2px solid var(--qr-action);
+  border-radius: 0.75rem;
+  font: inherit;
+  color: var(--qr-action);
+  background: var(--qr-surface);
+  cursor: pointer;
+}
+.qr-feature button:focus-visible {
+  outline: 3px solid var(--qr-action);
+  outline-offset: 2px;
+}
+.qr-present {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--qr-space);
+  border: 0;
+  overflow-y: auto;
+  color: var(--qr-text);
+  background: var(--qr-surface);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.qr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--qr-space);
+}
+.qr-header h2,
+.qr-content h3 {
+  font-size: var(--qr-heading);
+  font-family: var(--qr-heading-font);
+  margin: 0;
+}
+.qr-content {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: var(--qr-space);
+  max-width: 40rem;
+  margin: var(--qr-space) auto;
+  text-align: center;
+}
+.qr-content > * {
+  max-width: 100%;
+}
+.qr-content p {
+  margin: 0;
+}
+.qr-logo {
+  max-height: 4rem;
+  width: auto;
+  object-fit: contain;
+}
+.qr-amount {
+  font-size: var(--qr-money);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'zero';
+}
+.qr-error {
+  color: var(--qr-error, #c62f34);
+  font-size: 1rem;
+}
